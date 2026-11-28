@@ -1,0 +1,11 @@
+{
+  "name": "ParkTrace",
+  "description": "Intelligent parking memory, vehicle retrieval and indoor navigation platform.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
