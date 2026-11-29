@@ -177,9 +177,11 @@ export function ParkCarView() {
       );
       setCameraActive(true);
     } catch (err: any) {
+      console.error('ParkTrace camera initialization failed:', err);
       setCameraError(
-        t.errCamera ||
-          'Camera access was denied or not supported. You can enter the pillar slot code manually.'
+        err instanceof Error
+          ? err.message
+          : 'Camera could not start. Check browser permissions and camera availability.'
       );
       await stopCameraScanner();
     } finally {
@@ -647,7 +649,7 @@ export function ParkCarView() {
                 )}
               </div>
 
-              {cameraActive ? (
+              {(cameraActive || cameraStarting) ? (
                 <div className="rounded-2xl overflow-hidden bg-cream-100 border border-wine-600 p-3 space-y-2">
                   <div id="wmc-qr-reader" className="w-full max-w-sm mx-auto rounded-lg overflow-hidden" />
                   <p className="text-[11px] text-center text-ink-muted">
